@@ -1,0 +1,18 @@
+{
+  "name": "draw-updates-bot",
+  "private": true,
+  "type": "module",
+  "description": "Scheduled alerts for upcoming football competition draws via Telegram",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "agent-sdk dev"
+  },
+  "dependencies": {
+    "@grok/agent-sdk": "^0.7.8",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^6.0.3"
+  }
+}
