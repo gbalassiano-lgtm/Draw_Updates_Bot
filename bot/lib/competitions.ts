@@ -1,4 +1,4 @@
-/** Top competitions watched for draw calendar + fixture fingerprinting. */
+/** Top competitions watched for draw calendar. */
 export type Competition = {
   id: string;
   name: string;
@@ -27,33 +27,6 @@ export const COMPETITIONS: Competition[] = [
     region: "Europe",
   },
   {
-    id: "wc",
-    name: "FIFA World Cup",
-    footballDataId: 2000,
-    region: "World",
-  },
-  {
-    id: "euro",
-    name: "UEFA European Championship",
-    footballDataId: 2018,
-    region: "Europe",
-  },
-  {
-    id: "copa",
-    name: "Copa América",
-    region: "South America",
-  },
-  {
-    id: "afcon",
-    name: "Africa Cup of Nations",
-    region: "Africa",
-  },
-  {
-    id: "acl",
-    name: "AFC Champions League Elite",
-    region: "Asia",
-  },
-  {
     id: "lib",
     name: "Copa Libertadores",
     region: "South America",
@@ -62,6 +35,11 @@ export const COMPETITIONS: Competition[] = [
     id: "sud",
     name: "Copa Sudamericana",
     region: "South America",
+  },
+  {
+    id: "cdb",
+    name: "Copa do Brasil",
+    region: "Brazil",
   },
   {
     id: "ccc",
@@ -74,34 +52,14 @@ export const COMPETITIONS: Competition[] = [
     region: "North America",
   },
   {
-    id: "epl",
-    name: "Premier League",
-    footballDataId: 2021,
-    region: "England",
+    id: "afcon",
+    name: "Africa Cup of Nations",
+    region: "Africa",
   },
   {
-    id: "laliga",
-    name: "La Liga",
-    footballDataId: 2014,
-    region: "Spain",
-  },
-  {
-    id: "seriea",
-    name: "Serie A",
-    footballDataId: 2019,
-    region: "Italy",
-  },
-  {
-    id: "bundesliga",
-    name: "Bundesliga",
-    footballDataId: 2002,
-    region: "Germany",
-  },
-  {
-    id: "ligue1",
-    name: "Ligue 1",
-    footballDataId: 2015,
-    region: "France",
+    id: "acl",
+    name: "AFC Champions League Elite",
+    region: "Asia",
   },
   {
     id: "facup",
@@ -128,6 +86,12 @@ export const COMPETITIONS: Competition[] = [
     id: "coppa",
     name: "Coppa Italia",
     region: "Italy",
+  },
+  {
+    id: "wc",
+    name: "FIFA World Cup",
+    footballDataId: 2000,
+    region: "World",
   },
 ];
 

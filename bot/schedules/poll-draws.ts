@@ -4,14 +4,15 @@ import telegram from "../channels/telegram.js";
 type CheckResult = {
   newAlertCount?: number;
   newAlerts?: unknown[];
-  footballDataErrors?: string[];
 };
 
-/** Every 6 hours UTC: poll for new draws; wake Telegram channel only when needed. */
+/**
+ * Daily 12:00 UTC (~09:00 BRT): alert only for draws happening tomorrow.
+ */
 export default defineSchedule({
-  cron: "0 */6 * * *",
+  cron: "0 12 * * *",
   async run({ callTool, receive, waitUntil, appAuth }) {
-    const outcome = await callTool("check_new_draws", { lookAheadDays: 21 });
+    const outcome = await callTool("check_new_draws", {});
     if (outcome.isError) {
       return;
     }
@@ -22,22 +23,16 @@ export default defineSchedule({
       return;
     }
 
-    const errors =
-      result.footballDataErrors && result.footballDataErrors.length > 0
-        ? `\nAPI notes: ${result.footballDataErrors.join("; ")}`
-        : "";
-
     waitUntil(
       receive(telegram, {
         message: [
-          "New football draw alerts were detected.",
-          "Format a concise Telegram message from this JSON, then call send_telegram_alert with that text.",
-          "Do not invent competitions that are not in the JSON.",
+          "Day-before football draw reminder(s).",
+          "Format a concise Portuguese Telegram message from this JSON, then call send_telegram_alert.",
+          "Lead with 'Amanhã:' and the competition name. Do not invent draws.",
           "",
           "```json",
           JSON.stringify(result.newAlerts ?? [], null, 2),
           "```",
-          errors,
         ].join("\n"),
         auth: appAuth,
       }),

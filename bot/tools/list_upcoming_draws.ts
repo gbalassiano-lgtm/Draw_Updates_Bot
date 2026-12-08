@@ -7,14 +7,11 @@ import { calendarAlerts, listCalendarDraws } from "../lib/draw-calendar.js";
 export default defineTool({
   description: prompt`
     List curated upcoming football competition draws without marking them seen.
-    Use for on-demand questions about the calendar.
+    Also shows which draws would alert today as day-before reminders.
   `,
   effect: "read",
-  inputSchema: z.object({
-    lookAheadDays: z.number().int().min(1).max(120).optional(),
-  }),
-  async execute({ lookAheadDays }) {
-    const lookAhead = lookAheadDays ?? 45;
+  inputSchema: z.object({}),
+  async execute() {
     return {
       competitions: COMPETITIONS.map((c) => ({
         id: c.id,
@@ -22,8 +19,14 @@ export default defineTool({
         region: c.region,
       })),
       calendar: listCalendarDraws(),
-      withinWindow: calendarAlerts(new Date(), lookAhead),
-      lookAheadDays: lookAhead,
+      dayBeforeAlertsIfRunNow: calendarAlerts(new Date()),
+      alertTimezone: "America/Sao_Paulo",
+      alertMode: "day_before",
+      notes: [
+        "Brasileirão Série A: no draw (points).",
+        "Copa do Brasil 2027: participants published; initial draw date still TBC by CBF.",
+        "FA Cup 4th-round draw: after 9 Jan weekend; exact draw day TBC.",
+      ],
     };
   },
 });

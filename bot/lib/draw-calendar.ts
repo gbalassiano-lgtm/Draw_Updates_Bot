@@ -13,7 +13,7 @@ export type CalendarDraw = {
 
 export type DrawAlert = {
   key: string;
-  kind: "calendar_upcoming" | "calendar_today" | "fixtures_published";
+  kind: "day_before" | "fixtures_published";
   competitionId: string;
   competitionName: string;
   stage: string;
@@ -22,7 +22,12 @@ export type DrawAlert = {
   source: string;
 };
 
-/** Refreshed 2026-12-07 from UEFA / CONMEBOL / Concacaf / FA / FFF / DFB / CAF calendars. */
+const ALERT_TZ = "America/Sao_Paulo";
+
+/**
+ * Refreshed 2026-12-08 from UEFA / CONMEBOL / Concacaf / FA / FFF / DFB / CAF / CBF coverage.
+ * Brasileirão Série A has no draw (points). Copa do Brasil draw date still TBC by CBF.
+ */
 const CALENDAR: CalendarDraw[] = [
   {
     id: "dfb-2026-27-qf",
@@ -31,6 +36,14 @@ const CALENDAR: CalendarDraw[] = [
     drawAt: "2026-12-13T17:00:00.000Z",
     source: "DFB / Sportschau",
     notes: "Exact kickoff TBD; live on ARD Sportschau from Dortmund.",
+  },
+  {
+    id: "lib-2027-prelim",
+    competitionId: "lib",
+    stage: "Preliminary rounds draw (phases 1–3)",
+    drawAt: "2026-12-17T15:00:00.000Z",
+    source: "CONMEBOL (reported / pending formal notice)",
+    notes: "Expected Thu 17 Dec in Asunción; Santos & Athletico-PR enter phase 2.",
   },
   {
     id: "cdr-2026-27-r16",
@@ -99,6 +112,14 @@ const CALENDAR: CalendarDraw[] = [
     source: "UEFA club calendar",
   },
   {
+    id: "afcon-2027-final-draw",
+    competitionId: "afcon",
+    stage: "Final tournament draw",
+    drawAt: "2027-03-15T15:00:00.000Z",
+    source: "CAF (month confirmed)",
+    notes: "CAF says March 2027; host city and exact day TBC.",
+  },
+  {
     id: "lib-2027-group",
     competitionId: "lib",
     stage: "Group stage draw",
@@ -113,14 +134,6 @@ const CALENDAR: CalendarDraw[] = [
     drawAt: "2027-03-17T23:30:00.000Z",
     source: "CONMEBOL",
     notes: "Same day as Libertadores group draw.",
-  },
-  {
-    id: "afcon-2027-final-draw",
-    competitionId: "afcon",
-    stage: "Final tournament draw",
-    drawAt: "2027-03-15T15:00:00.000Z",
-    source: "CAF (month confirmed)",
-    notes: "CAF says March 2027; host city and exact day TBC.",
   },
   {
     id: "gold-2027-main",
@@ -147,6 +160,22 @@ const CALENDAR: CalendarDraw[] = [
 
 const MS_DAY = 24 * 60 * 60 * 1000;
 
+function ymdInTz(date: Date, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+/** Next calendar day as YYYY-MM-DD (UTC noon arithmetic). */
+function nextYmd(ymd: string): string {
+  const dt = new Date(`${ymd}T12:00:00.000Z`);
+  dt.setUTCDate(dt.getUTCDate() + 1);
+  return dt.toISOString().slice(0, 10);
+}
+
 /** Future draws only, soonest first. */
 export function listCalendarDraws(now = new Date()): CalendarDraw[] {
   const cutoff = now.getTime() - MS_DAY;
@@ -158,36 +187,30 @@ export function listCalendarDraws(now = new Date()): CalendarDraw[] {
     .sort((a, b) => Date.parse(a.drawAt) - Date.parse(b.drawAt));
 }
 
-/** Build calendar alerts for draws within the look-ahead window. */
-export function calendarAlerts(now = new Date(), lookAheadDays = 21): DrawAlert[] {
-  const nowMs = now.getTime();
-  const horizon = nowMs + lookAheadDays * MS_DAY;
+/**
+ * Day-before alerts only (America/Sao_Paulo calendar).
+ * Example: draw on 13 Dec → alert fires when "today" in BRT is 12 Dec.
+ */
+export function calendarAlerts(now = new Date()): DrawAlert[] {
+  const todayYmd = ymdInTz(now, ALERT_TZ);
+  const tomorrowYmd = nextYmd(todayYmd);
   const alerts: DrawAlert[] = [];
 
   for (const draw of listCalendarDraws(now)) {
-    const at = Date.parse(draw.drawAt);
-    if (Number.isNaN(at) || at < nowMs - MS_DAY || at > horizon) {
+    const drawYmd = ymdInTz(new Date(draw.drawAt), ALERT_TZ);
+    if (drawYmd !== tomorrowYmd) {
       continue;
     }
     const competition = competitionById(draw.competitionId);
     const competitionName = competition?.name ?? draw.competitionId;
-    const days = Math.floor((at - nowMs) / MS_DAY);
-    const kind = days <= 0 ? "calendar_today" : "calendar_upcoming";
-    const when =
-      days <= 0
-        ? "today / imminent"
-        : days === 1
-          ? "tomorrow"
-          : `in ${days} days`;
-
     alerts.push({
-      key: `calendar:${draw.id}:${kind}`,
-      kind,
+      key: `day_before:${draw.id}:${drawYmd}`,
+      kind: "day_before",
       competitionId: draw.competitionId,
       competitionName,
       stage: draw.stage,
       drawAt: draw.drawAt,
-      summary: `${competitionName} ${draw.stage} is ${when} (${draw.drawAt}).`,
+      summary: `Amanhã: ${competitionName} — ${draw.stage} (${draw.drawAt}).`,
       source: draw.source,
     });
   }
