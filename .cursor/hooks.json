@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hooks": {
+    "workspaceOpen": [
+      {
+        "command": "cmd /c powershell -NoProfile -ExecutionPolicy Bypass -File .cursor/hooks/use-project-github.ps1",
+        "timeout": 30
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": "cmd /c powershell -NoProfile -ExecutionPolicy Bypass -File .cursor/hooks/use-project-github.ps1",
+        "timeout": 30
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "cmd /c powershell -NoProfile -ExecutionPolicy Bypass -File .cursor/hooks/restore-default-github.ps1",
+        "timeout": 30
+      }
+    ]
+  }
+}

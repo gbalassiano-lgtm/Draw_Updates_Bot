@@ -12,9 +12,15 @@ function requireEnv(name: string): string {
   return value;
 }
 
-export async function sendTelegramMessage(text: string): Promise<TelegramSendResult> {
+export async function sendTelegramMessage(
+  text: string,
+  options?: {
+    parseMode?: "HTML" | "Markdown" | "MarkdownV2";
+    chatId?: string;
+  },
+): Promise<TelegramSendResult> {
   const token = requireEnv("TELEGRAM_BOT_TOKEN");
-  const chatId = requireEnv("TELEGRAM_CHAT_ID");
+  const chatId = options?.chatId?.trim() || requireEnv("TELEGRAM_CHAT_ID");
 
   const url = `https://api.telegram.org/bot${token}/sendMessage`;
   const res = await fetch(url, {
@@ -23,9 +29,11 @@ export async function sendTelegramMessage(text: string): Promise<TelegramSendRes
     body: JSON.stringify({
       chat_id: chatId,
       text,
+      parse_mode: options?.parseMode ?? "HTML",
       disable_web_page_preview: true,
     }),
   });
+
 
   const body = (await res.json()) as {
     ok?: boolean;

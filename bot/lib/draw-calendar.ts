@@ -176,10 +176,28 @@ function nextYmd(ymd: string): string {
   return dt.toISOString().slice(0, 10);
 }
 
+/** Overlay entries win on the same `id`; seed fills the rest. */
+export function mergeCalendarDraws(
+  overlay: CalendarDraw[] = [],
+  seed: CalendarDraw[] = CALENDAR,
+): CalendarDraw[] {
+  const byId = new Map<string, CalendarDraw>();
+  for (const draw of seed) {
+    byId.set(draw.id, draw);
+  }
+  for (const draw of overlay) {
+    byId.set(draw.id, draw);
+  }
+  return [...byId.values()];
+}
+
 /** Future draws only, soonest first. */
-export function listCalendarDraws(now = new Date()): CalendarDraw[] {
+export function listCalendarDraws(
+  now = new Date(),
+  overlay: CalendarDraw[] = [],
+): CalendarDraw[] {
   const cutoff = now.getTime() - MS_DAY;
-  return [...CALENDAR]
+  return mergeCalendarDraws(overlay)
     .filter((d) => {
       const at = Date.parse(d.drawAt);
       return !Number.isNaN(at) && at >= cutoff;
@@ -191,12 +209,15 @@ export function listCalendarDraws(now = new Date()): CalendarDraw[] {
  * Day-before alerts only (America/Sao_Paulo calendar).
  * Example: draw on 13 Dec → alert fires when "today" in BRT is 12 Dec.
  */
-export function calendarAlerts(now = new Date()): DrawAlert[] {
+export function calendarAlerts(
+  now = new Date(),
+  overlay: CalendarDraw[] = [],
+): DrawAlert[] {
   const todayYmd = ymdInTz(now, ALERT_TZ);
   const tomorrowYmd = nextYmd(todayYmd);
   const alerts: DrawAlert[] = [];
 
-  for (const draw of listCalendarDraws(now)) {
+  for (const draw of listCalendarDraws(now, overlay)) {
     const drawYmd = ymdInTz(new Date(draw.drawAt), ALERT_TZ);
     if (drawYmd !== tomorrowYmd) {
       continue;

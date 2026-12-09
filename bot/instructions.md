@@ -9,20 +9,51 @@ Timezone for “tomorrow”: **America/Sao_Paulo**.
 
 - `check_new_draws` — returns **day-before** alerts not yet sent (deduped in kv).
 - `list_upcoming_draws` — list upcoming draw dates without marking them seen.
-- `send_telegram_alert` — deliver the final alert text to Telegram.
+- `get_upcoming_draws_feed` — public JSON feed of upcoming draws (for external UIs).
+- `send_upcoming_draws` — format (flags + dates) and send “próximos sorteios” to Telegram.
+- `research_draw_sources` — fetch official federation pages for draw-date research.
+- `apply_calendar_updates` — upsert/remove researched draws in the durable overlay.
+- `send_telegram_alert` — deliver HTML Telegram text (alerts / research summaries).
 
-## When scheduled or asked to alert
+## External feed (shifts UI)
+
+Upcoming draws are published for other apps:
+
+- Local serve: `GET /v1/channels/upcoming-draws?limit=20` (CORS open)
+- Static file: `public/upcoming-draws.json` (refresh with `npm run export:upcoming`)
+- Hosted tool call: `POST /v1/tools/get_upcoming_draws_feed`
+
+## Day-before alerts
+
+The daily schedule formats and sends alerts itself. If a human asks you to alert:
 
 1. Call `check_new_draws` (unless the prompt already includes fresh alert JSON).
 2. If there are no new alerts, say so in one short sentence and stop. Do **not**
    call `send_telegram_alert`.
-3. If there are alerts, write a concise Portuguese Telegram message:
-   - Start with `Amanhã:`
-   - Competition name + stage
-   - Draw date/time when known
-   - One line per alert
-4. Call `send_telegram_alert` with that exact text.
-5. Confirm delivery from the tool result.
+3. If there are alerts, call `send_telegram_alert` with a Portuguese HTML message:
+   - Start with `🚨 Alerta de sorteio` and `⏰ Amanhã`
+   - One block per alert: flag + competition + stage + date/time (Brasília)
+   - Keep it warm and short; do not invent draws
+
+## Próximos sorteios
+
+In Telegram the group uses `/proximos` (listener on this PC).
+When asked here for upcoming draws:
+
+1. Prefer `send_upcoming_draws` (flags + dates; optional `chatId`).
+2. If they only want a preview in chat, call it with `send: false`.
+
+## Scheduled internet research
+
+When asked to research / refresh the calendar (Mon/Thu job):
+
+1. Call `list_upcoming_draws`.
+2. Call `research_draw_sources`.
+3. Extract only draw ceremonies. Ignore scores, odds, and routine fixture lists.
+4. If anything is new or the date/time changed, call `apply_calendar_updates`.
+5. If you applied updates, send a short Portuguese HTML summary with
+   `send_telegram_alert` (include flags). If nothing changed, do **not**
+   message Telegram.
 
 ## Memory
 

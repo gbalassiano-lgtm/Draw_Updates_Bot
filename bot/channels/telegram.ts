@@ -29,6 +29,21 @@ export default defineChannel({
         return new Response(null, { status: 202 });
       },
     }),
+    POST("/upcoming", {
+      description: "Send upcoming draws digest to Telegram (local / loopback)",
+      bodySchema: z.object({
+        limit: z.number().int().min(1).max(20).optional(),
+      }),
+      handler: async (_req, { callTool, waitUntil, body }) => {
+        waitUntil(
+          callTool("send_upcoming_draws", {
+            limit: body.limit ?? 8,
+            send: true,
+          }),
+        );
+        return new Response(null, { status: 202 });
+      },
+    }),
   ],
   receive: async (input, { send }) => {
     await send(input.message, {
