@@ -101,6 +101,11 @@ export function upcomingDrawsFeedPath(root = process.cwd()): string {
   return path.join(root, "public", "upcoming-draws.json");
 }
 
+/** Underscore alias — some consumers typo the hyphenated name. */
+export function upcomingDrawsFeedAliasPath(root = process.cwd()): string {
+  return path.join(root, "public", "upcoming_draws.json");
+}
+
 /** Persist feed for GitHub raw / static hosting consumers. */
 export async function writeUpcomingDrawsFeedFile(
   overlay: CalendarDraw[],
@@ -108,8 +113,11 @@ export async function writeUpcomingDrawsFeedFile(
   options?: { limit?: number; now?: Date },
 ): Promise<string> {
   const feed = buildUpcomingDrawsFeed(overlay, options);
+  const body = `${JSON.stringify(feed, null, 2)}\n`;
   const file = upcomingDrawsFeedPath(root);
+  const alias = upcomingDrawsFeedAliasPath(root);
   await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, `${JSON.stringify(feed, null, 2)}\n`, "utf8");
+  await writeFile(file, body, "utf8");
+  await writeFile(alias, body, "utf8");
   return file;
 }
