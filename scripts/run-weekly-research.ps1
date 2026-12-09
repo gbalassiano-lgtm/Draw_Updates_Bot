@@ -92,7 +92,8 @@ $message = @(
   "2. Call research_draw_sources (all sources).",
   "3. Compare official pages to the calendar. Only keep competition draws (group / knockout / cup draw ceremonies), never match results.",
   "4. If dates are new or changed, call apply_calendar_updates with upserts (ISO UTC drawAt, stable ids like ucl-2026-27-ko-playoff).",
-  "5. If you applied updates, send a short Portuguese Telegram summary via send_telegram_alert listing what changed. If nothing changed, do not call send_telegram_alert — reply with one short sentence.",
+  "5. Always call publish_upcoming_draws_feed at the end so the shifts schedule raw URL stays current.",
+  "6. If you applied updates, send a short Portuguese Telegram summary via send_telegram_alert listing what changed. If nothing changed, do not call send_telegram_alert — reply with one short sentence.",
   "Do not invent draws. Prefer official federation wording; note uncertainty."
 ) -join "`n"
 $messagesJson = ConvertTo-Json @(,$message) -Compress
@@ -113,6 +114,33 @@ try {
     return
   }
   Write-Log "Weekly research finished ok."
+
+  Write-Log "Publishing upcoming-draws feed to GitHub (if changed)."
+  $publishOut = Join-Path $env:TEMP "draw-publish-out.txt"
+  $publishErr = Join-Path $env:TEMP "draw-publish-err.txt"
+  $publishProc = Start-Process -FilePath "powershell.exe" `
+    -ArgumentList @(
+      "-NoProfile",
+      "-ExecutionPolicy", "Bypass",
+      "-File", (Join-Path $PSScriptRoot "publish-upcoming-draws.ps1")
+    ) `
+    -WorkingDirectory $ProjectRoot `
+    -NoNewWindow -Wait -PassThru `
+    -RedirectStandardOutput $publishOut `
+    -RedirectStandardError $publishErr
+  if (Test-Path $publishOut) {
+    Add-Content -Path $logFile -Value (Get-Content -Raw $publishOut)
+  }
+  if (Test-Path $publishErr) {
+    Add-Content -Path $logFile -Value (Get-Content -Raw $publishErr)
+  }
+  if ($publishProc.ExitCode -ne 0) {
+    Write-Log "ERROR: publish-upcoming-draws failed (exit $($publishProc.ExitCode))."
+    $scriptExitCode = $publishProc.ExitCode
+    return
+  }
+
+  Write-Log "Publish step finished ok."
   $scriptExitCode = 0
 }
 finally {

@@ -11,6 +11,7 @@ import {
   loadCalendarOverlay,
   saveCalendarOverlay,
 } from "../lib/draw-state.js";
+import { publishUpcomingDrawsFeed } from "../lib/publish-upcoming-draws-feed.js";
 
 const drawSchema = z.object({
   id: z.string().min(1).max(120),
@@ -88,6 +89,7 @@ export default defineTool({
     );
     await saveCalendarOverlay(ctx.host.kv, overlay);
 
+    const published = await publishUpcomingDrawsFeed();
     const merged = listCalendarDraws(new Date(), overlay);
     return {
       ok: true,
@@ -99,6 +101,7 @@ export default defineTool({
         .filter((d) => Date.parse(d.drawAt) >= Date.now() - 86_400_000)
         .slice(0, 12),
       upcomingCount: merged.length,
+      published,
     };
   },
 });

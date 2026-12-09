@@ -11,6 +11,7 @@
     "research": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/run-weekly-research.ps1",
     "upcoming": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/send-upcoming.ps1",
     "export:upcoming": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/export-upcoming-draws.ps1",
+    "publish:upcoming": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/publish-upcoming-draws.ps1",
     "telegram": "tsx ./scripts/telegram-listener.ts",
     "telegram:bg": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-telegram-bot.ps1"
   },
