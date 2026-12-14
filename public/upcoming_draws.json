@@ -1,36 +1,10 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-09T18:00:55.692Z",
+  "generatedAt": "2026-12-14T13:02:14.737Z",
   "timezone": "America/Sao_Paulo",
-  "count": 19,
-  "total": 19,
+  "count": 17,
+  "total": 17,
   "draws": [
-    {
-      "id": "wwc-2027-playoff-final-draw",
-      "competitionId": "wwc",
-      "competitionName": "FIFA Women's World Cup",
-      "flag": "🇧🇷🏆",
-      "region": "World",
-      "stage": "Play-off final phase draw",
-      "stagePt": "sorteio da fase final da repescagem",
-      "drawAt": "2026-12-10T14:00:00.000Z",
-      "drawAtLocal": "qui., 10/12/2026 · 11:00 (Brasília)",
-      "source": "FIFA",
-      "notes": "Thu 10 Dec, 11:00 BRT, MAM Rio. Seeds: Austria, Venezuela, Haiti."
-    },
-    {
-      "id": "wwc-2027-final-draw",
-      "competitionId": "wwc",
-      "competitionName": "FIFA Women's World Cup",
-      "flag": "🇧🇷🏆",
-      "region": "World",
-      "stage": "Final draw",
-      "stagePt": "sorteio final dos grupos",
-      "drawAt": "2026-12-11T16:30:00.000Z",
-      "drawAtLocal": "sex., 11/12/2026 · 13:30 (Brasília)",
-      "source": "FIFA",
-      "notes": "Fri 11 Dec, 13:30 BRT, MAM Rio. Brazil fixed in A1."
-    },
     {
       "id": "dfb-2026-27-qf",
       "competitionId": "dfb",
