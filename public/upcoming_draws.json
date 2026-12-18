@@ -1,23 +1,10 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-14T13:02:25.213Z",
+  "generatedAt": "2026-12-18T13:02:48.130Z",
   "timezone": "America/Sao_Paulo",
   "count": 17,
   "total": 17,
   "draws": [
-    {
-      "id": "dfb-2026-27-qf",
-      "competitionId": "dfb",
-      "competitionName": "DFB-Pokal",
-      "flag": "🇩🇪",
-      "region": "Germany",
-      "stage": "Quarter-final draw",
-      "stagePt": "sorteio das quartas de final",
-      "drawAt": "2026-12-13T17:00:00.000Z",
-      "drawAtLocal": "dom., 13/12/2026 · 14:00 (Brasília)",
-      "source": "DFB / Sportschau",
-      "notes": "Exact kickoff TBD; live on ARD Sportschau from Dortmund."
-    },
     {
       "id": "lib-2027-prelim",
       "competitionId": "lib",
@@ -29,7 +16,9 @@
       "drawAt": "2026-12-17T15:00:00.000Z",
       "drawAtLocal": "qui., 17/12/2026 · 12:00 (Brasília)",
       "source": "CONMEBOL (reported / pending formal notice)",
-      "notes": "Expected Thu 17 Dec in Asunción; Santos & Athletico-PR enter phase 2."
+      "notes": "Expected Thu 17 Dec in Asunción; Santos & Athletico-PR enter phase 2.",
+      "infoUrl": "https://pt.wikipedia.org/wiki/Copa_Libertadores_da_Am%C3%A9rica_de_2027",
+      "infoLabel": "Wikipedia"
     },
     {
       "id": "cdr-2026-27-r16",
@@ -42,7 +31,9 @@
       "drawAt": "2026-12-18T12:00:00.000Z",
       "drawAtLocal": "sex., 18/12/2026 · 09:00 (Brasília)",
       "source": "RFEF calendar (estimated)",
-      "notes": "Expected after Round of 32 (15–17 Dec). Exact slot TBC by RFEF."
+      "notes": "Expected after Round of 32 (15–17 Dec). Exact slot TBC by RFEF.",
+      "infoUrl": "https://www.rfef.es/",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "cdf-2026-27-r16",
@@ -55,7 +46,9 @@
       "drawAt": "2026-12-20T18:45:00.000Z",
       "drawAtLocal": "dom., 20/12/2026 · 15:45 (Brasília)",
       "source": "FFF / beIN Sports",
-      "notes": "19:45 CET before Reipertswiller–Lens."
+      "notes": "19:45 CET before Reipertswiller–Lens.",
+      "infoUrl": "https://www.fff.fr/competition/coupe-de-france",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "ccc-2027-main",
@@ -68,7 +61,24 @@
       "drawAt": "2026-12-22T00:00:00.000Z",
       "drawAtLocal": "seg., 21/12/2026 · 21:00 (Brasília)",
       "source": "Concacaf",
-      "notes": "21 Dec 2026, 19:00 ET, Miami."
+      "notes": "21 Dec 2026, 19:00 ET, Miami.",
+      "infoUrl": "https://www.concacaf.com/champions-cup/",
+      "infoLabel": "Site oficial"
+    },
+    {
+      "id": "facup-2026-27-r4",
+      "competitionId": "facup",
+      "competitionName": "FA Cup",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "region": "England",
+      "stage": "Fourth round draw",
+      "stagePt": "Fourth round draw",
+      "drawAt": "2027-01-11T18:30:00.000Z",
+      "drawAtLocal": "seg., 11/01/2027 · 15:30 (Brasília)",
+      "source": "The FA",
+      "notes": "Live on TNT Sports 1 from Ewood Park, ahead of Blackburn v Newcastle (KO 19:30 GMT). Coverage from 18:30 GMT; exact draw minute not published.",
+      "infoUrl": "https://www.thefa.com/news/2026/dec/11/emiates-fa-cup-third-round-broadcast-selections-20261112",
+      "infoLabel": "Mais informações"
     },
     {
       "id": "uecl-2026-27-ko-playoff",
@@ -80,7 +90,9 @@
       "stagePt": "sorteio do playoff do mata-mata",
       "drawAt": "2027-01-15T12:00:00.000Z",
       "drawAtLocal": "sex., 15/01/2027 · 09:00 (Brasília)",
-      "source": "UEFA club calendar"
+      "source": "UEFA club calendar",
+      "infoUrl": "https://www.uefa.com/uefaconferenceleague/news/02a6-20d57d15f093-a90cf54c928f-1000--2026-27-conference-league-teams-dates-draws-format-final/",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "ucl-2026-27-ko-playoff",
@@ -92,7 +104,9 @@
       "stagePt": "sorteio do playoff do mata-mata",
       "drawAt": "2027-01-29T11:00:00.000Z",
       "drawAtLocal": "sex., 29/01/2027 · 08:00 (Brasília)",
-      "source": "UEFA / Wikipedia schedule"
+      "source": "UEFA / Wikipedia schedule",
+      "infoUrl": "https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "uel-2026-27-ko-playoff",
@@ -104,7 +118,9 @@
       "stagePt": "sorteio do playoff do mata-mata",
       "drawAt": "2027-01-29T12:00:00.000Z",
       "drawAtLocal": "sex., 29/01/2027 · 09:00 (Brasília)",
-      "source": "UEFA club calendar"
+      "source": "UEFA club calendar",
+      "infoUrl": "https://www.uefa.com/uefaeuropaleague/news/02a6-20d57d095740-e1e0b3de85df-1000--2026-27-europa-league-teams-dates-draws-format-final/",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "ucl-2026-27-r16",
@@ -116,7 +132,9 @@
       "stagePt": "sorteio das oitavas de final",
       "drawAt": "2027-02-26T11:00:00.000Z",
       "drawAtLocal": "sex., 26/02/2027 · 08:00 (Brasília)",
-      "source": "UEFA club calendar"
+      "source": "UEFA club calendar",
+      "infoUrl": "https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "uel-2026-27-r16",
@@ -128,7 +146,9 @@
       "stagePt": "sorteio das oitavas de final",
       "drawAt": "2027-02-26T12:00:00.000Z",
       "drawAtLocal": "sex., 26/02/2027 · 09:00 (Brasília)",
-      "source": "UEFA club calendar"
+      "source": "UEFA club calendar",
+      "infoUrl": "https://www.uefa.com/uefaeuropaleague/news/02a6-20d57d095740-e1e0b3de85df-1000--2026-27-europa-league-teams-dates-draws-format-final/",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "uecl-2026-27-r16",
@@ -140,7 +160,9 @@
       "stagePt": "sorteio das oitavas de final",
       "drawAt": "2027-02-26T13:00:00.000Z",
       "drawAtLocal": "sex., 26/02/2027 · 10:00 (Brasília)",
-      "source": "UEFA club calendar"
+      "source": "UEFA club calendar",
+      "infoUrl": "https://www.uefa.com/uefaconferenceleague/news/02a6-20d57d15f093-a90cf54c928f-1000--2026-27-conference-league-teams-dates-draws-format-final/",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "afcon-2027-final-draw",
@@ -153,7 +175,9 @@
       "drawAt": "2027-03-15T15:00:00.000Z",
       "drawAtLocal": "seg., 15/03/2027 · 12:00 (Brasília)",
       "source": "CAF (month confirmed)",
-      "notes": "CAF says March 2027; host city and exact day TBC."
+      "notes": "CAF says March 2027; host city and exact day TBC.",
+      "infoUrl": "https://www.cafonline.com/",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "lib-2027-group",
@@ -166,7 +190,9 @@
       "drawAt": "2027-03-17T23:00:00.000Z",
       "drawAtLocal": "qua., 17/03/2027 · 20:00 (Brasília)",
       "source": "CONMEBOL",
-      "notes": "Luque; typically 20:00 Paraguay time."
+      "notes": "Luque; typically 20:00 Paraguay time.",
+      "infoUrl": "https://pt.wikipedia.org/wiki/Copa_Libertadores_da_Am%C3%A9rica_de_2027",
+      "infoLabel": "Wikipedia"
     },
     {
       "id": "sud-2027-group",
@@ -179,7 +205,9 @@
       "drawAt": "2027-03-17T23:30:00.000Z",
       "drawAtLocal": "qua., 17/03/2027 · 20:30 (Brasília)",
       "source": "CONMEBOL",
-      "notes": "Same day as Libertadores group draw."
+      "notes": "Same day as Libertadores group draw.",
+      "infoUrl": "https://pt.wikipedia.org/wiki/Copa_Sul-Americana_de_2027",
+      "infoLabel": "Wikipedia"
     },
     {
       "id": "gold-2027-main",
@@ -191,7 +219,9 @@
       "stagePt": "sorteio do torneio",
       "drawAt": "2027-04-08T16:00:00.000Z",
       "drawAtLocal": "qui., 08/04/2027 · 13:00 (Brasília)",
-      "source": "Concacaf"
+      "source": "Concacaf",
+      "infoUrl": "https://www.concacaf.com/gold-cup/",
+      "infoLabel": "Site oficial"
     },
     {
       "id": "lib-2027-knockout",
@@ -203,7 +233,9 @@
       "stagePt": "sorteio do mata-mata",
       "drawAt": "2027-06-02T23:00:00.000Z",
       "drawAtLocal": "qua., 02/06/2027 · 20:00 (Brasília)",
-      "source": "CONMEBOL"
+      "source": "CONMEBOL",
+      "infoUrl": "https://pt.wikipedia.org/wiki/Copa_Libertadores_da_Am%C3%A9rica_de_2027",
+      "infoLabel": "Wikipedia"
     },
     {
       "id": "sud-2027-knockout",
@@ -215,7 +247,9 @@
       "stagePt": "sorteio do mata-mata",
       "drawAt": "2027-06-02T23:30:00.000Z",
       "drawAtLocal": "qua., 02/06/2027 · 20:30 (Brasília)",
-      "source": "CONMEBOL"
+      "source": "CONMEBOL",
+      "infoUrl": "https://pt.wikipedia.org/wiki/Copa_Sul-Americana_de_2027",
+      "infoLabel": "Wikipedia"
     }
   ]
 }
