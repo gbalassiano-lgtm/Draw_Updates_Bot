@@ -1,40 +1,10 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-21T13:02:20.020Z",
+  "generatedAt": "2026-12-25T13:01:44.367Z",
   "timezone": "America/Sao_Paulo",
-  "count": 15,
-  "total": 15,
+  "count": 13,
+  "total": 13,
   "draws": [
-    {
-      "id": "cdf-2026-27-r16",
-      "competitionId": "cdf",
-      "competitionName": "Coupe de France",
-      "flag": "🇫🇷",
-      "region": "France",
-      "stage": "Round of 16 draw",
-      "stagePt": "sorteio das oitavas de final",
-      "drawAt": "2026-12-20T18:45:00.000Z",
-      "drawAtLocal": "dom., 20/12/2026 · 15:45 (Brasília)",
-      "source": "FFF / beIN Sports",
-      "notes": "19:45 CET before Reipertswiller–Lens.",
-      "infoUrl": "https://www.fff.fr/competition/coupe-de-france",
-      "infoLabel": "Site oficial"
-    },
-    {
-      "id": "ccc-2027-main",
-      "competitionId": "ccc",
-      "competitionName": "Concacaf Champions Cup",
-      "flag": "🌎",
-      "region": "North America",
-      "stage": "Tournament draw",
-      "stagePt": "sorteio do torneio",
-      "drawAt": "2026-12-22T00:00:00.000Z",
-      "drawAtLocal": "seg., 21/12/2026 · 21:00 (Brasília)",
-      "source": "Concacaf",
-      "notes": "21 Dec 2026, 19:00 ET, Miami.",
-      "infoUrl": "https://www.concacaf.com/champions-cup/",
-      "infoLabel": "Site oficial"
-    },
     {
       "id": "facup-2026-27-r4",
       "competitionId": "facup",
