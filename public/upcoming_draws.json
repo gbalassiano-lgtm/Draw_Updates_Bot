@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-28T13:01:32.712Z",
+  "generatedAt": "2027-01-01T13:02:52.101Z",
   "timezone": "America/Sao_Paulo",
-  "count": 13,
-  "total": 13,
+  "count": 20,
+  "total": 31,
   "draws": [
     {
       "id": "facup-2026-27-r4",
@@ -61,6 +61,21 @@
       "source": "UEFA club calendar",
       "infoUrl": "https://www.uefa.com/uefaeuropaleague/news/02a6-20d57d095740-e1e0b3de85df-1000--2026-27-europa-league-teams-dates-draws-format-final/",
       "infoLabel": "Site oficial"
+    },
+    {
+      "id": "wc-2030-asian-r1",
+      "competitionId": "wc",
+      "competitionName": "FIFA World Cup",
+      "flag": "🏆",
+      "region": "World",
+      "stage": "Asian qualifiers round 1 draw",
+      "stagePt": "Asian qualifiers round 1 draw",
+      "drawAt": "2027-02-11T12:00:00.000Z",
+      "drawAtLocal": "qui., 11/02/2027 · 09:00 (Brasília)",
+      "source": "AFC football calendar",
+      "notes": "AFC calendar as of 24 Dec 2026 lists the FIFA World Cup 2030 Asian Qualifiers Round 1 draw on 11 Feb. Time not published; 12:00 UTC is a date marker only. Dates subject to change.",
+      "infoUrl": "https://www.the-afc.com/en/more/football_calendar.html",
+      "infoLabel": "Mais informações"
     },
     {
       "id": "ucl-2026-27-r16",
@@ -150,6 +165,21 @@
       "infoLabel": "Wikipedia"
     },
     {
+      "id": "acl-2026-27-finals",
+      "competitionId": "acl",
+      "competitionName": "AFC Champions League Elite",
+      "flag": "🌏",
+      "region": "Asia",
+      "stage": "Finals draw",
+      "stagePt": "Finals draw",
+      "drawAt": "2027-03-23T12:00:00.000Z",
+      "drawAtLocal": "ter., 23/03/2027 · 09:00 (Brasília)",
+      "source": "AFC football calendar",
+      "notes": "AFC calendar as of 24 Dec 2026: 23 Mar, AFC Champions League Elite Finals 2027 draw. Time not published; 12:00 UTC is a date marker only. Dates subject to change.",
+      "infoUrl": "https://www.the-afc.com/en/more/football_calendar.html",
+      "infoLabel": "Mais informações"
+    },
+    {
       "id": "gold-2027-main",
       "competitionId": "gold",
       "competitionName": "Concacaf Gold Cup",
@@ -162,6 +192,21 @@
       "source": "Concacaf",
       "infoUrl": "https://www.concacaf.com/gold-cup/",
       "infoLabel": "Site oficial"
+    },
+    {
+      "id": "wc-2030-asian-r2",
+      "competitionId": "wc",
+      "competitionName": "FIFA World Cup",
+      "flag": "🏆",
+      "region": "World",
+      "stage": "Asian qualifiers round 2 draw",
+      "stagePt": "Asian qualifiers round 2 draw",
+      "drawAt": "2027-05-11T12:00:00.000Z",
+      "drawAtLocal": "ter., 11/05/2027 · 09:00 (Brasília)",
+      "source": "AFC football calendar",
+      "notes": "AFC calendar as of 24 Dec 2026 lists the FIFA World Cup 2030 Asian Qualifiers Round 2 draw on 11 May. Time not published; 12:00 UTC is a date marker only. Dates subject to change.",
+      "infoUrl": "https://www.the-afc.com/en/more/football_calendar.html",
+      "infoLabel": "Mais informações"
     },
     {
       "id": "lib-2027-knockout",
@@ -190,6 +235,66 @@
       "source": "CONMEBOL",
       "infoUrl": "https://pt.wikipedia.org/wiki/Copa_Sul-Americana_de_2027",
       "infoLabel": "Wikipedia"
+    },
+    {
+      "id": "ucl-2027-28-q1",
+      "competitionId": "ucl",
+      "competitionName": "UEFA Champions League",
+      "flag": "🇪🇺⭐",
+      "region": "Europe",
+      "stage": "First qualifying round draw",
+      "stagePt": "First qualifying round draw",
+      "drawAt": "2027-06-15T12:00:00.000Z",
+      "drawAtLocal": "ter., 15/06/2027 · 09:00 (Brasília)",
+      "source": "UEFA 2027 calendar",
+      "notes": "UEFA 2027 calendar (21 Dec 2026): 15 June, Champions League first qualifying round draw. Time not published; 12:00 UTC is a date marker only. Dates subject to change.",
+      "infoUrl": "https://www.uefa.com/news-media/news/02ac-225ba8d42cdc-cf6fed58f858-1000--2027-european-football-calendar-dates-for-all-uefa-competiti/",
+      "infoLabel": "Mais informações"
+    },
+    {
+      "id": "uel-2027-28-q1",
+      "competitionId": "uel",
+      "competitionName": "UEFA Europa League",
+      "flag": "🇪🇺🟠",
+      "region": "Europe",
+      "stage": "First qualifying round draw",
+      "stagePt": "First qualifying round draw",
+      "drawAt": "2027-06-15T12:00:00.000Z",
+      "drawAtLocal": "ter., 15/06/2027 · 09:00 (Brasília)",
+      "source": "UEFA 2027 calendar",
+      "notes": "UEFA 2027 calendar (21 Dec 2026): 15 June, Europa League first qualifying round draw. Time not published; 12:00 UTC is a date marker only. Dates subject to change.",
+      "infoUrl": "https://www.uefa.com/news-media/news/02ac-225ba8d42cdc-cf6fed58f858-1000--2027-european-football-calendar-dates-for-all-uefa-competiti/",
+      "infoLabel": "Mais informações"
+    },
+    {
+      "id": "uecl-2027-28-q1",
+      "competitionId": "uecl",
+      "competitionName": "UEFA Europa Conference League",
+      "flag": "🇪🇺🟢",
+      "region": "Europe",
+      "stage": "First qualifying round draw",
+      "stagePt": "First qualifying round draw",
+      "drawAt": "2027-06-15T12:00:00.000Z",
+      "drawAtLocal": "ter., 15/06/2027 · 09:00 (Brasília)",
+      "source": "UEFA 2027 calendar",
+      "notes": "UEFA 2027 calendar (21 Dec 2026): 15 June, Conference League first qualifying round draw. Time not published; 12:00 UTC is a date marker only. Dates subject to change.",
+      "infoUrl": "https://www.uefa.com/news-media/news/02ac-225ba8d42cdc-cf6fed58f858-1000--2027-european-football-calendar-dates-for-all-uefa-competiti/",
+      "infoLabel": "Mais informações"
+    },
+    {
+      "id": "ucl-2027-28-q2",
+      "competitionId": "ucl",
+      "competitionName": "UEFA Champions League",
+      "flag": "🇪🇺⭐",
+      "region": "Europe",
+      "stage": "Second qualifying round draw",
+      "stagePt": "Second qualifying round draw",
+      "drawAt": "2027-06-16T12:00:00.000Z",
+      "drawAtLocal": "qua., 16/06/2027 · 09:00 (Brasília)",
+      "source": "UEFA 2027 calendar",
+      "notes": "UEFA 2027 calendar (21 Dec 2026): 16 June, Champions League second qualifying round draw. Time not published; 12:00 UTC is a date marker only. Dates subject to change.",
+      "infoUrl": "https://www.uefa.com/news-media/news/02ac-225ba8d42cdc-cf6fed58f858-1000--2027-european-football-calendar-dates-for-all-uefa-competiti/",
+      "infoLabel": "Mais informações"
     }
   ]
 }
